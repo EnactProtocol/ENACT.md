@@ -1,11 +1,266 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import CodeWindow from '../components/CodeWindow.astro';
+import Footer from '../components/Footer.astro';
+import { highlightYaml, highlightTerminal } from '../utils/highlight';
+import {
+  heroExampleRaw, pdfExampleRaw, screenshotExampleRaw, terminalExampleRaw,
+  features, comparisonRows, tools, registries, steps, faqs
+} from '../data/content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const heroExample = highlightYaml(heroExampleRaw);
+const pdfExample = highlightYaml(pdfExampleRaw);
+const screenshotExample = highlightYaml(screenshotExampleRaw);
+const terminalExample = highlightTerminal(terminalExampleRaw);
 ---
 
 <Layout>
-	<Welcome />
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge"><span class="badge-text">Superset of SKILL.md</span></div>
+        <h1 class="hero-title">ENACT.md</h1>
+        <p class="hero-subtitle">Executable AI tool definitions with containerized execution<br />and semantic versioning.</p>
+        <p class="hero-description">Think of ENACT.md as a <strong>SKILL.md that can actually run</strong>: a portable, verified format for defining AI tools that execute in isolated containers with full reproducibility.</p>
+        <div class="hero-actions">
+          <a href="#examples" class="btn btn-primary">Explore Examples</a>
+          <a href="https://github.com/enactprotocol/enact" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Showcase -->
+    <section class="code-showcase">
+      <div class="container">
+        <CodeWindow filename="ENACT.md" code={heroExample} />
+      </div>
+    </section>
+
+    <!-- Why ENACT.md -->
+    <section class="section" id="why">
+      <div class="container">
+        <h2>Why ENACT.md?</h2>
+        <div class="why-intro">
+          <p><strong>SKILL.md</strong> files describe what an AI tool does, but don't specify <em>how</em> to run it. You still need Python, Node, or the right libraries installed.</p>
+          <p><strong>ENACT.md</strong> adds execution fields so tools bundle their own environment. Every tool runs the same way, everywhere—in an isolated container with full reproducibility.</p>
+        </div>
+        <div class="features-grid">
+          {features.map(f => (
+            <div class="feature-card">
+              <div class="feature-icon">{f.icon}</div>
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section alt" id="comparison">
+      <div class="container">
+        <h2>ENACT.md vs SKILL.md</h2>
+        <p class="section-subtitle">ENACT.md is a strict superset—every SKILL.md field works in ENACT.md</p>
+        <div class="comparison-table">
+          <div class="comparison-header">
+            <div class="cell feature-cell">Feature</div>
+            <div class="cell">SKILL.md</div>
+            <div class="cell">ENACT.md</div>
+          </div>
+          {comparisonRows.map(row => (
+            <div class:list={["comparison-row", { "highlight-row": row.highlight }]}>
+              <div class="cell feature-cell">{row.feature}</div>
+              <div class="cell"><span class={row.skill ? 'check' : 'cross'}>{row.skill ? '✓' : '✗'}</span></div>
+              <div class="cell"><span class={row.enact ? 'check' : 'cross'}>{row.enact ? '✓' : '✗'}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatible Tools -->
+    <section class="section" id="compatible">
+      <div class="container">
+        <h2>One ENACT.md works across many tools</h2>
+        <p class="section-subtitle">Your tool definitions work with AI coding agents, automation platforms, and more</p>
+        <div class="tools-grid">
+          {tools.map(t => (
+            <div class="tool-card">
+              <div class="tool-name">{t.name}</div>
+              <div class="tool-desc">{t.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Registries -->
+    <section class="section alt" id="registries">
+      <div class="container">
+        <h2>Registries</h2>
+        <p class="section-subtitle">Discover and publish ENACT.md tools</p>
+        <div class="registries-grid">
+          {registries.map(r => (
+            <a href={r.url} class="registry-card" target="_blank" rel="noopener">
+              <div class="registry-name">{r.name}</div>
+              <p class="registry-desc">{r.desc}</p>
+              <span class="registry-link">Visit registry →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Examples -->
+    <section class="section alt" id="examples">
+      <div class="container">
+        <h2>Examples</h2>
+        <p class="section-subtitle">Real-world ENACT.md files from the community</p>
+        <div class="example-card">
+          <CodeWindow filename="ENACT.md" code={pdfExample} />
+          <div class="example-meta">
+            <span class="example-name">enact/pdf-extract</span>
+            <span class="example-desc">Extract text and metadata from PDF files</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <CodeWindow filename="ENACT.md" code={screenshotExample} />
+          <div class="example-meta">
+            <span class="example-name">enact/screenshot</span>
+            <span class="example-desc">Capture screenshots of web pages with Playwright</span>
+          </div>
+        </div>
+        <a href="https://enact.tools" class="btn btn-secondary center-btn" target="_blank" rel="noopener">Browse all tools on enact.tools</a>
+      </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="section" id="howto">
+      <div class="container">
+        <h2>How to use ENACT.md</h2>
+        <div class="steps-grid">
+          {steps.map(s => (
+            <div class="step-card">
+              <div class="step-number">{s.num}</div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div class="cli-example">
+          <CodeWindow filename="Terminal" code={terminalExample} terminal />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-grid">
+          {faqs.map(f => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
 </Layout>
+
+<style>
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { padding: 100px 0 80px; text-align: center; background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%); border-bottom: 1px solid var(--color-border); }
+  .hero-badge { display: inline-block; margin-bottom: 24px; }
+  .badge-text { display: inline-block; padding: 6px 14px; background: rgba(90, 120, 255, 0.15); border: 1px solid var(--color-primary); border-radius: 20px; font-size: 0.85rem; color: var(--color-primary-light); font-weight: 500; }
+  .hero-title { font-size: clamp(3rem, 10vw, 5rem); font-weight: 700; margin: 0 0 16px; background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary-light) 40%, var(--color-teal) 70%, var(--color-accent-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: 1.25rem; color: var(--color-text-muted); margin: 0 0 20px; line-height: 1.5; }
+  .hero-description { font-size: 1.1rem; color: var(--color-text); max-width: 650px; margin: 0 auto 32px; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 500; transition: all 0.2s; }
+  .btn-primary { background: var(--color-primary); color: white; }
+  .btn-primary:hover { background: var(--color-primary-light); color: white; }
+  .btn-secondary { background: transparent; color: var(--color-text); border: 1px solid var(--color-border); }
+  .btn-secondary:hover { border-color: var(--color-teal); color: var(--color-teal); }
+  .center-btn { display: block; text-align: center; max-width: 300px; margin: 0 auto; }
+
+  /* Sections */
+  .code-showcase { padding: 60px 0; background: var(--color-bg-secondary); }
+  .section { padding: 80px 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .section.alt { background: var(--color-bg-secondary); }
+  .section h2 { font-size: 2.25rem; font-weight: 700; text-align: center; margin: 0 0 16px; }
+  .section-subtitle { text-align: center; color: var(--color-text-muted); font-size: 1.1rem; margin: 0 0 48px; }
+
+  /* Why section */
+  .why-intro { max-width: 700px; margin: 0 auto 48px; text-align: center; }
+  .why-intro p { font-size: 1.1rem; margin: 0 0 12px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .feature-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 28px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .feature-card:hover { border-color: var(--color-teal); box-shadow: 0 0 20px rgba(155, 231, 216, 0.1); }
+  .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+  .feature-card h3 { font-size: 1.15rem; margin: 0 0 12px; color: var(--color-primary-light); }
+  .feature-card p { color: var(--color-text-muted); margin: 0; font-size: 0.95rem; }
+
+  /* Comparison */
+  .comparison-table { max-width: 700px; margin: 0 auto; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
+  .comparison-header, .comparison-row { display: grid; grid-template-columns: 2fr 1fr 1fr; }
+  .comparison-header { background: var(--color-bg-card); font-weight: 600; }
+  .cell { padding: 14px 20px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; }
+  .cell:not(.feature-cell) { justify-content: center; }
+  .comparison-row:last-child .cell { border-bottom: none; }
+  .highlight-row { background: rgba(90, 120, 255, 0.05); }
+  .check { color: var(--color-success); font-size: 1.2rem; }
+  .cross { color: var(--color-pink); font-size: 1.2rem; }
+
+  /* Tools */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .tool-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 10px; padding: 20px; text-align: center; transition: border-color 0.2s, transform 0.2s; }
+  .tool-card:hover { border-color: var(--color-accent-bright); transform: translateY(-2px); }
+  .tool-name { font-weight: 600; margin-bottom: 4px; }
+  .tool-desc { font-size: 0.85rem; color: var(--color-text-muted); }
+
+  /* Registries */
+  .registries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; }
+  .registry-card { display: block; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 28px; transition: border-color 0.2s, transform 0.2s; text-decoration: none; }
+  .registry-card:hover { border-color: var(--color-teal); transform: translateY(-2px); }
+  .registry-name { font-size: 1.25rem; font-weight: 600; color: var(--color-text); margin-bottom: 12px; font-family: var(--font-mono); }
+  .registry-desc { color: var(--color-text-muted); margin: 0 0 16px; font-size: 0.95rem; line-height: 1.5; }
+  .registry-link { color: var(--color-teal); font-weight: 500; font-size: 0.9rem; }
+
+  /* Examples */
+  .example-card { margin-bottom: 32px; }
+  .example-meta { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .example-name { font-weight: 600; font-family: var(--font-mono); color: var(--color-teal); }
+  .example-desc { color: var(--color-text-muted); font-size: 0.9rem; }
+
+  /* Steps */
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 48px; }
+  .step-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 28px; position: relative; }
+  .step-number { position: absolute; top: -12px; left: 20px; width: 32px; height: 32px; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: var(--color-bg); }
+  .step-card h3 { margin: 8px 0 12px; font-size: 1.1rem; }
+  .step-card p { color: var(--color-text-muted); margin: 0; font-size: 0.95rem; }
+  .cli-example { max-width: 700px; margin: 0 auto; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 24px; }
+  .faq-item { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
+  .faq-item h3 { font-size: 1.05rem; margin: 0 0 12px; color: var(--color-text); }
+  .faq-item p { color: var(--color-text-muted); margin: 0; font-size: 0.95rem; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 0 50px; }
+    .hero-subtitle br { display: none; }
+    .section { padding: 50px 0; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .cell { padding: 10px 12px; font-size: 0.9rem; }
+  }
+</style>

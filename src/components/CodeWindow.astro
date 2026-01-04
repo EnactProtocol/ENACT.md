@@ -1,0 +1,98 @@
+---
+interface Props {
+  filename: string;
+  code: string;
+  terminal?: boolean;
+}
+
+const { filename, code, terminal = false } = Astro.props;
+---
+
+<div class="code-window">
+  <div class="code-header">
+    <div class="code-dots">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <span class="code-filename">{filename}</span>
+  </div>
+  <pre class:list={["code-content", { terminal }]}><code set:html={code} /></pre>
+</div>
+
+<style>
+  .code-window {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+
+  .code-filename {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .code-content {
+    padding: 20px 24px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .code-content :global(code) {
+    background: transparent;
+    padding: 0;
+    white-space: pre;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+  }
+
+  /* Syntax highlighting - using brand colors */
+  .code-content :global(.hl-delimiter) { color: var(--color-teal); font-weight: 600; }
+  .code-content :global(.hl-comment) { color: var(--color-text-muted); font-style: italic; }
+  .code-content :global(.hl-heading) { color: var(--color-text); font-weight: 700; }
+  .code-content :global(.hl-key) { color: var(--color-primary-light); }
+  .code-content :global(.hl-colon) { color: var(--color-text-muted); }
+  .code-content :global(.hl-string) { color: var(--color-accent-bright); }
+  .code-content :global(.hl-keyword) { color: var(--color-pink); }
+  .code-content :global(.hl-prompt) { color: var(--color-teal); font-weight: 700; }
+  .code-content :global(.hl-command) { color: var(--color-text); }
+  .code-content :global(.hl-output) { color: var(--color-text-muted); }
+  .code-content :global(.hl-success) { color: var(--color-success); }
+  .code-content :global(.hl-output-highlight) { color: var(--color-yellow); font-weight: 500; }
+
+  @media (max-width: 768px) {
+    .code-content {
+      font-size: 0.8rem;
+      padding: 16px;
+    }
+  }
+</style>
